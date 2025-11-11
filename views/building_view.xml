@@ -1,0 +1,72 @@
+<odoo>
+    <record id="building_view_tree" model="ir.ui.view">
+        <field name="name">building tree</field>
+        <field name="model">building</field>
+        <field name="arch" type="xml">
+            <tree ><!--multi_edit="1" create="0" edit="1" delete="0">-->
+                <field name="num"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="description"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="building_view_form" model="ir.ui.view">
+        <field name="name">building form</field>
+        <field name="model">building</field>
+        <field name="arch" type="xml">
+            <form ><!--create="0" edit="1" delete="0"-->>
+                <sheet>
+                        <group>
+                        <group string="General Info">
+                            <field name="name" />
+                            <field name="num" />
+
+                        </group>
+                        <group string="Additional Info">
+                            <field name="description" />
+
+                        </group>
+                        </group>
+                    <group>
+                        <field name="code" />
+                        <field name="active"/>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_follower"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+     <record id="building_view_search" model="ir.ui.view">
+        <field name="name">building search</field>
+        <field name="model">building</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="num"/>
+                <field name="code"/>
+                <field name="name"/>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="building_action" model="ir.actions.act_window">
+        <field name="name">Buildings</field>
+        <field name="res_model">building</field>
+
+    </record>
+    <menuitem
+            id="building_menu_item"
+            name="Buildings"
+            parent="properties_menu"
+            action="building_action"
+    />
+
+</odoo>
